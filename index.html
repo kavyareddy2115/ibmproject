@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Study Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="logo" width="40" />
+      <h1>Smart Study Planner</h1>
+    </div>
+    <div class="controls">
+      <button id="importBtn">Import</button>
+      <button id="exportBtn">Export</button>
+      <button id="clearBtn">Clear All</button>
+        <select id="themeSelect" style="margin-left:16px;padding:6px 10px;border-radius:8px;">
+          <option value="default">Default</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="left">
+      <form id="taskForm" class="card">
+        <h2>Add Study Task</h2>
+        <label>Main Heading<input id="title" required /></label>
+        <label>Subject<input id="subject" /></label>
+        <label>Any Notes<textarea id="notes"></textarea></label>
+        <label>Due Date<input id="due" type="datetime-local" /></label>
+        <label>Priority
+          <select id="priority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="reminder" /> Set reminder (browser notification)</label>
+        <div class="actions">
+          <button type="submit">Add Task</button>
+          <button type="button" id="addSample">Add Sample</button>
+        </div>
+      </form>
+
+      <div class="card filters">
+        <h3>Filters & Search</h3>
+        <input id="search" placeholder="Search tasks..." />
+        <select id="filterSubject"><option value="">All Subjects</option></select>
+        <select id="filterPriority"><option value="">All Priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+      </div>
+
+      </section>
+
+    <section class="right">
+      <div class="toolbar">
+        <button id="listViewBtn" class="active">List View</button>
+        <button id="timelineViewBtn">Timeline</button>
+      </div>
+
+        <!-- Progress bar moved to right side -->
+        <div class="card stats">
+          <h3>Progress</h3>
+          <div id="progressWrap">
+            <div id="progressBar"><div id="progressFill"></div></div>
+            <p id="progressText">0% complete</p>
+          </div>
+        </div>
+
+      <div id="taskList" class="card task-list"></div>
+      <div id="timeline" class="card timeline hidden"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Kavyareddy@copyright2025</footer>
+
+  <input type="file" id="fileinput" accept="application/json" style="display:none"/>
+
+  <script src="app.js"></script>
+</body>
+</html>
